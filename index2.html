@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>PROYECTO</title>
+</head>
+<style>
+    @font-face {
+        font-family:'Departure Mono' ;
+        src: url('./fuentes/DepartureMono-Regular.otf');
+    }
+    body{
+    background-color: black; 
+    color: bisque;
+    text-align: center;  
+    font-family:'Departure Mono' ; 
+    }
+    button {
+    margin-top: 20px;
+    padding: 10px;
+    border: 2px solid;
+    background: orange;
+    color: white;
+    border-radius: 10px;
+    cursor: pointer;
+    font-family: 'Departure Mono'; 
+    text-align: center; 
+    }
+    button:hover{
+        background-color: bisque;
+        color: darkgray;
+    }
+    .primer {
+        display: flex;
+        flex-direction: column;
+        padding: 240px;
+        gap: 20px;
+    }
+</style>
+<script>
+
+</script>
+<body>
+
+    <h1>ELIGE UNA OPCION</h1>
+    <h3>Bienvenido <span id="nombre-Jugador">Alex</span></h3>
+    <div class="primer">
+        <button id="boton"><a href="preguntas-web.html">DESARROLLO WEB</a></button>
+        <button id="boton"><a href="preguntas-info.html">INFORMATICA</a></button>
+        <button id="boton"><a href="preguntas-progra.html">PROGRAMACION</a></button>
+    </div>
+</body>
+</html>

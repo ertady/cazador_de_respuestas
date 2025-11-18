@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>cazador de preguntas</title>
+  <style>
+    body {
+      background-image: url('./imagen/imagen2.jpg');
+        background-repeat: no-repeat;
+        background-size: cover;;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin: 0;
+      padding: 0;
+    }
+
+    h1 {
+      background-color: #333;
+      color: white;
+      padding: 15px;
+    }
+
+    .contenedor {
+      margin-top: 30px;
+    }
+
+    #question-text {
+    color: rgb(239, 239, 240); /* Cambia el color del texto */
+    font-weight: bold; /* Opcional: hacerlo más llamativo */
+      font-size: 20px;
+      margin-bottom: 15px;
+    }
+
+    .opcion {
+      display: block;
+      margin: 8px auto;
+      padding: 10px;
+      width: 200px;
+      border: 1px solid #333;
+      border-radius: 5px;
+      background-color: #fff;
+      cursor: pointer;
+    }
+
+    .opcion.correcta {
+      background-color: lightgreen;
+    }
+
+    .opcion.incorrecta {
+      background-color: lightcoral;
+    }
+
+    #next-btn, #restart-btn {
+      margin-top: 20px;
+      padding: 10px 20px;
+      border: none;
+      background-color: #333;
+      color: white;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🎯 PROGRAMACION 🎯</h1>
+
+  <div class="contenedor">
+    <div id="quiz-container">
+      <p id="question-text">Cargando pregunta...</p>
+      <div id="options"></div>
+      <button id="next-btn" style="display:none;">Siguiente</button>
+    </div>
+
+    <div id="result-container" style="display:none;">
+      <h3 id="result-text"></h3>
+      <button id="restart-btn">Jugar de nuevo</button>
+    </div>
+  </div>
+
+  <script>
+    const questions = [
+      {
+        question: "¿Qué es un algoritmo?",
+        options: ["Un error en el código", "Un conjunto de pasos para resolver un problema", "Un lenguaje de programación","Una variable"],
+        answer: "Un conjunto de pasos para resolver un problema"
+      },
+      {
+        question: "¿Cuál de los siguientes es un tipo de dato entero en Java?",
+        options: ["float", " char", "boolean", "int"],
+        answer: "int"
+      },
+      {
+        question: "¿Qué símbolo se utiliza para comentar una sola línea en Java?",
+        options: ["/* comentario */", "// comentario", "# comentario", "--comentario"],
+        answer: "// comentario"
+      },
+      {
+        question: "¿Cuál de los siguientes operadores se utiliza para comparar igualdad en Java?",
+        options: ["=", " == ", "!=", "==="],
+        answer: " == "
+      }
+    ];
+
+    let currentQuestion = 0;
+    let score = 0;
+
+    const questionText = document.getElementById("question-text");
+    const optionsContainer = document.getElementById("options");
+    const nextBtn = document.getElementById("next-btn");
+    const resultContainer = document.getElementById("result-container");
+    const quizContainer = document.getElementById("quiz-container");
+    const resultText = document.getElementById("result-text");
+    const restartBtn = document.getElementById("restart-btn");
+
+    function showQuestion() {
+      const q = questions[currentQuestion];
+      questionText.textContent = q.question;
+      optionsContainer.innerHTML = "";
+      nextBtn.style.display = "none";
+
+      q.options.forEach(option => {
+        const btn = document.createElement("button");
+        btn.classList.add("opcion");
+        btn.textContent = option;
+        btn.onclick = () => selectAnswer(btn, q.answer);
+        optionsContainer.appendChild(btn);
+      });
+    }
+
+    function selectAnswer(selectedBtn, correctAnswer) {
+      const allOptions = optionsContainer.querySelectorAll(".opcion");
+
+      allOptions.forEach(btn => {
+        btn.disabled = true;
+        if (btn.textContent === correctAnswer) {
+          btn.classList.add("correcta");
+        } else if (btn === selectedBtn) {
+          btn.classList.add("incorrecta");
+        }
+      });
+
+      if (selectedBtn.textContent === correctAnswer) score++;
+      nextBtn.style.display = "inline-block";
+    }
+
+    nextBtn.onclick = () => {
+      currentQuestion++;
+      if (currentQuestion < questions.length) {
+        showQuestion();
+      } else {
+        showResult();
+      }
+    };
+
+    function showResult() {
+      quizContainer.style.display = "none";
+      resultContainer.style.display = "block";
+      resultText.textContent = `Tu puntuación: ${score} de ${questions.length}`;
+    }
+
+    restartBtn.onclick = () => {
+      currentQuestion = 0;
+      score = 0;
+      resultContainer.style.display = "none";
+      quizContainer.style.display = "block";
+      showQuestion();
+    };
+
+    // Iniciar el juego
+    showQuestion();
+  </script>
+
+</body>
+</html>

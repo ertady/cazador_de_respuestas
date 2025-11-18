@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>PROYECTO</title>
+</head>
+<style>
+    @font-face {
+        font-family:'Departure Mono' ;
+        src: url('./fuentes/DepartureMono-Regular.otf');
+    }
+    body {
+        background-image: url('./imagen/fondo.png');
+        background-repeat: no-repeat;
+        background-size: cover;
+        color: bisque;
+        margin: 0;
+        border: 0;
+        padding: 0;
+        align-items: center;
+        justify-content: center;
+        font-family: 'Departure Mono';  
+    }
+    header {
+        text-align: center;
+    }
+    
+    button {
+    margin-top: 20px;
+    padding: 10px 20px;
+    border: 2px solid;
+    background: orange;
+    color: white;
+    border-radius: 10px;
+    cursor: pointer;
+    font-family: 'Departure Mono';  
+    
+    }
+    button:hover{
+        background-color: bisque;
+        color: darkgray;
+    }
+    .botones{
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
+    justify-content: center;
+    }
+    
+    .imagen {
+        text-align: center;
+        padding: 10px; 
+        
+    }
+    .imagen img{
+        width: 100px;
+        
+    }
+    .slider {
+    width: 200px;
+    height: 100px;
+    background-size: cover;
+    animation: cambiar 8s infinite;
+    border-radius: 20px ;
+    border-color: bisque ;
+    border: 2px solid;
+    display: block;
+    margin: auto;
+
+}
+
+@keyframes cambiar {
+    0%   { background-image: url('./imagen/imagen1.jpg'); }
+    33%  { background-image: url('./imagen/imagen2.jpg'); }
+    66%  { background-image: url('./imagen/imagen3.jpg'); }
+    100% { background-image: url('./imagen/imagen1.jpg'); }
+}
+
+</style>
+
+<body >
+    <script type="module"   src="codigo.js"></script>
+    <header>
+        <h1>🎮..CAZADOR DE RESPUESTAS..🎮</h1>
+        <h2>Frase del jugador</h2>
+    </header>
+    <main>
+        
+        
+        <div class="imagen">
+            <img src="./imagenes/avatar.png">
+            <p>Nombre del jugador</p>
+        </div>
+        <div class="botones">
+            <button id="boton"><a href="index3.html">AVATAR</a></button>
+            <button id="boton"><a href="index2.html">JUGAR</a></button>   
+        </div>
+        <div>-</div>
+        <div class="slider"></div>
+        <div></div>
+    </main>
+    
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>PROYECTO</title>
+</head>
+<style>
+.body {
+
+}
+.slider {
+    width: 200px;
+    height: 200px;
+    background-size: cover;
+    animation: cambiar 8s infinite;
+    border-radius: 90px;
+    border-color: black;
+    border: 40px;
+    display: block;
+    margin: auto;
+
+}
+
+@keyframes cambiar {
+    0%   { background-image: url('./imagen/imagen1.jpg'); }
+    33%  { background-image: url('./imagen/imagen2.jpg'); }
+    66%  { background-image: url('./imagen/imagen3.jpg'); }
+    100% { background-image: url('./imagen/imagen1.jpg'); }
+}
+</style>
+<body>
+<div class="slider"></div>
+
+</body>
+</html>
